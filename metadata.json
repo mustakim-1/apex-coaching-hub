@@ -1,0 +1,6 @@
+{
+  "name": "Apex Coaching Hub",
+  "description": "A modern, responsive web application for managing a coaching center. Features admin dashboard for management and a dedicated portal for students to view their profiles, attendance, and fee status after logging in. The design is clean, animated, and user-friendly.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}
