@@ -49,3 +49,30 @@ export interface Notice {
   content: string;
   date: string;
 }
+
+// Routine feature types
+export type Day =
+  | 'Monday'
+  | 'Tuesday'
+  | 'Wednesday'
+  | 'Thursday'
+  | 'Friday'
+  | 'Saturday';
+
+export interface RoutineEntry {
+  id: number;
+  subject: string;
+  startTime: string; // HH:MM 24h
+  endTime: string;   // HH:MM 24h
+  teacherName?: string;
+}
+
+export interface DayRoutine {
+  day: Day;
+  entries: RoutineEntry[];
+}
+
+export interface ClassRoutine {
+  class: number;
+  schedule: DayRoutine[];
+}

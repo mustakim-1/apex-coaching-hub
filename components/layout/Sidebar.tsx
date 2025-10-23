@@ -40,6 +40,12 @@ const NoticeIcon: React.FC<{ className?: string }> = ({ className }) => (
     </svg>
 );
 
+const RoutineIcon: React.FC<{ className?: string }> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+        <path d="M3.75 5.25A2.25 2.25 0 0 1 6 3h12a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 18 21H6a2.25 2.25 0 0 1-2.25-2.25V5.25ZM7.5 7.5a.75.75 0 0 0 0 1.5h9a.75.75 0 0 0 0-1.5h-9ZM6.75 12a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H7.5A.75.75 0 0 1 6.75 12Zm0 3.75a.75.75 0 0 1 .75-.75h8.25a.75.75 0 0 1 0 1.5H7.5a.75.75 0 0 1-.75-.75Z" />
+    </svg>
+);
+
 const TeacherIcon: React.FC<{ className?: string }> = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
       <path d="M12 2a.75.75 0 0 1 .75.75v.518l3.42 2.121a.75.75 0 0 1 .33 1.025l-2.09 3.385a.75.75 0 0 1-1.09.243l-2.31-1.436A4.505 4.505 0 0 0 9 10.5c0 1.282.508 2.45 1.375 3.31l-2.43 2.43a.75.75 0 0 1-1.06 0l-3-3a.75.75 0 0 1 0-1.06l3.875-3.875a.75.75 0 0 1 1.06 0l2.313 2.313a.75.75 0 0 1 0 1.06l-1.148 1.148a2.988 2.988 0 0 1-.44-2.028c0-1.657 1.343-3 3-3s3 1.343 3 3c0 .598-.174 1.155-.473 1.636l2.09 3.385a.75.75 0 0 1-.243 1.09l-3.42 2.121v.518a.75.75 0 0 1-1.5 0v-.518l-3.42-2.121a.75.75 0 0 1-.33-1.025l2.09-3.385a.75.75 0 0 1 1.09-.243l2.31 1.436a4.505 4.505 0 0 0 2.125-1.14l2.43-2.43a.75.75 0 0 1 1.06 0l3 3a.75.75 0 0 1 0 1.06l-3.875 3.875a.75.75 0 0 1-1.06 0l-2.313-2.313a.75.75 0 0 1 0-1.06l1.148-1.148a2.988 2.988 0 0 1 .44 2.028c0 1.657-1.343 3-3 3s-3-1.343-3-3c0-.598.174 1.155.473-1.636l-2.09-3.385a.75.75 0 0 1 .243-1.09l3.42-2.121V2.75A.75.75 0 0 1 12 2Z"/>
@@ -56,6 +62,7 @@ const navItems = [
   { to: '/', text: 'Dashboard', icon: HomeIcon },
   { to: '/students', text: 'Students', icon: StudentsIcon },
   { to: '/attendance', text: 'Attendance', icon: AttendanceIcon },
+  { to: '/routine', text: 'Routine', icon: RoutineIcon },
   { to: '/fees', text: 'Fees', icon: FeesIcon },
   { to: '/notices', text: 'Notices', icon: NoticeIcon },
   { to: '/teachers', text: 'Teachers', icon: TeacherIcon },
