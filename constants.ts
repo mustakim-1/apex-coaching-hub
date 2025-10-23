@@ -1,5 +1,5 @@
 
-import { Student, Teacher, Notice, AttendanceStatus, FeeStatus, PerformanceRecord, AttendanceRecord } from './types.ts';
+import { Student, Teacher, Notice, AttendanceStatus, FeeStatus, PerformanceRecord, AttendanceRecord, ClassRoutine, Day } from './types.ts';
 
 // Helper functions to generate realistic mock data
 const generatePerformanceData = (): PerformanceRecord[] => {
@@ -51,3 +51,37 @@ export const MOCK_NOTICES: Notice[] = [
   { id: 2, title: 'Holiday Announcement: Summer Break', content: 'The center will be closed for summer break from August 1st to August 15th. Classes will resume on August 16th.', date: '2024-07-10' },
   { id: 3, title: 'Fee Payment Reminder', content: 'All students are reminded to clear their monthly fees by the 25th of this month to avoid late charges.', date: '2024-07-05' },
 ];
+
+// --- Mock Routines ---
+const DAYS: Day[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const SUBJECTS_BY_CLASS: Record<number, string[]> = {
+  7: ['Mathematics', 'Science', 'English', 'Social Studies', 'Hindi'],
+  8: ['Mathematics', 'Science', 'English', 'Geography', 'Hindi'],
+  9: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English'],
+  10: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English'],
+};
+
+function makeScheduleForClass(classNum: number): ClassRoutine {
+  const subjects = SUBJECTS_BY_CLASS[classNum] ?? ['Mathematics', 'English', 'Science'];
+  let entryId = 1;
+  const schedule = DAYS.map((day, dayIndex) => {
+    // 5 periods per day, 45 min each with 10 min break
+    const entries = new Array(5).fill(null).map((_, i) => {
+      const startHour = 8 + i; // 8:00, 9:00, ...
+      const startTime = `${String(startHour).padStart(2, '0')}:00`;
+      const endTime = `${String(startHour)}:45`;
+      const subject = subjects[(i + dayIndex) % subjects.length];
+      return {
+        id: entryId++,
+        subject,
+        startTime,
+        endTime,
+      };
+    });
+    return { day, entries };
+  });
+  return { class: classNum, schedule };
+}
+
+export const MOCK_ROUTINES: ClassRoutine[] = [7, 8, 9, 10].map(makeScheduleForClass);

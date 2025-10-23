@@ -11,6 +11,7 @@ import Attendance from './pages/Attendance';
 import Fees from './pages/Fees';
 import Notices from './pages/Notices';
 import Teachers from './pages/Teachers';
+import Routine from './pages/Routine';
 import { DataProvider } from './contexts/DataContext';
 import { Student } from './types';
 
@@ -51,6 +52,7 @@ const App: React.FC = () => {
                     <Route path="students/:studentId" element={<StudentProfile />} />
                     <Route path="attendance" element={<Attendance />} />
                     <Route path="fees" element={<Fees />} />
+                    <Route path="routine" element={<Routine />} />
                     <Route path="notices" element={<Notices />} />
                     <Route path="teachers" element={<Teachers />} />
                     <Route path="*" element={<Navigate to="/" />} />
@@ -61,6 +63,7 @@ const App: React.FC = () => {
                   <Routes>
                     <Route index element={<Navigate to={`/students/${(currentUser.data as Student).id}`} />} />
                     <Route path="students/:studentId" element={<StudentProfile loggedInStudent={currentUser.data as Student} />} />
+                    <Route path="routine" element={<Routine />} />
                     <Route path="notices" element={<Notices />} />
                     <Route path="*" element={<Navigate to="/" />} />
                   </Routes>
