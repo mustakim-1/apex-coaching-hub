@@ -25,6 +25,7 @@ const StudentLayout: React.FC<StudentLayoutProps> = ({ children, onLogout, stude
                     <h1 className="text-2xl font-bold text-primary">Apex Student Portal</h1>
                     <nav className="hidden md:flex space-x-4">
                         <NavLink to={`/students/${student.id}`} className={({isActive}) => `px-3 py-2 rounded-md text-sm font-medium ${isActive ? 'text-primary' : 'text-gray-500 hover:text-primary'}`}>My Profile</NavLink>
+                        <NavLink to="/routines" className={({isActive}) => `px-3 py-2 rounded-md text-sm font-medium ${isActive ? 'text-primary' : 'text-gray-500 hover:text-primary'}`}>My Routines</NavLink>
                         <NavLink to="/notices" className={({isActive}) => `px-3 py-2 rounded-md text-sm font-medium ${isActive ? 'text-primary' : 'text-gray-500 hover:text-primary'}`}>Notices</NavLink>
                     </nav>
                 </div>
