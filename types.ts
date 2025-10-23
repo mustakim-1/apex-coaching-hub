@@ -49,3 +49,38 @@ export interface Notice {
   content: string;
   date: string;
 }
+
+export enum RoutineType {
+  DAILY = 'Daily',
+  WEEKLY = 'Weekly',
+}
+
+export enum Priority {
+  LOW = 'Low',
+  MEDIUM = 'Medium',
+  HIGH = 'High',
+}
+
+export interface RoutineTask {
+  id: number;
+  title: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+  priority: Priority;
+  isCompleted: boolean;
+  completedAt?: string;
+}
+
+export interface Routine {
+  id: number;
+  title: string;
+  description: string;
+  type: RoutineType;
+  dayOfWeek?: string; // For weekly routines (Monday, Tuesday, etc.)
+  date?: string; // For daily routines (YYYY-MM-DD)
+  tasks: RoutineTask[];
+  createdBy: number; // Student or Admin ID
+  createdAt: string;
+  isActive: boolean;
+}
